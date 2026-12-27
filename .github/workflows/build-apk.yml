@@ -25,6 +25,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Prepare wallpaper asset
+        run: |
+          base64 --decode app/src/main/assets/background.jpg.b64 > app/src/main/assets/background.jpg
+          mkdir -p app/src/main/res/drawable-nodpi
+          cp app/src/main/assets/background.jpg app/src/main/res/drawable-nodpi/widget_background.jpg
+
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
