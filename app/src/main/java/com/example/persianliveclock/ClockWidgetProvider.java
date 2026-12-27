@@ -46,7 +46,13 @@ public class ClockWidgetProvider extends AppWidgetProvider {
    Bitmap bmp=null;
    if(active.matches("bg_[0-9]+_[0-9]+\\.jpg")){
     File f=new File(new File(c.getFilesDir(),"background_archive"),active);
-    if(f.exists())bmp=BitmapFactory.decodeFile(f.getAbsolutePath());
+    if(f.exists()){
+     BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;
+     BitmapFactory.decodeFile(f.getAbsolutePath(),bounds);
+     int sample=1;while(bounds.outWidth/sample>400 || bounds.outHeight/sample>400)sample*=2;
+     BitmapFactory.Options opts=new BitmapFactory.Options();opts.inSampleSize=sample;
+     bmp=BitmapFactory.decodeFile(f.getAbsolutePath(),opts);
+    }
    }
    if(bmp!=null)v.setImageViewBitmap(R.id.widget_background,bmp);
    else v.setImageViewResource(R.id.widget_background,R.drawable.widget_background);
