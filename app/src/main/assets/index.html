@@ -2,8 +2,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ساعت زنده فارسی</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a27;color:#fff;font-family:Tahoma,Arial,sans-serif}
-body{background:radial-gradient(ellipse at 50% 42%,#344b5b 0%,#101a27 78%)}
-main{height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center}
+body{position:relative;background:#101a27}
+#photoBg{position:fixed;inset:-8px;background:url('background.jpg') center/cover no-repeat;filter:blur(2px);transform:scale(1.035);z-index:0}
+#shade{position:fixed;inset:0;background:linear-gradient(180deg,#07111b88,#07111b66 45%,#07111baa);z-index:1}
+main{height:100svh;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 18px);text-align:center}
 .top{width:100%;display:flex;justify-content:space-between;font-size:13px;text-shadow:0 2px 8px #000}
 .clock{direction:ltr;font-size:clamp(68px,19vw,112px);font-weight:800;letter-spacing:-4px;line-height:1;margin-top:clamp(48px,10vh,88px);text-shadow:0 3px 18px #000;font-variant-numeric:tabular-nums}
 .gold{color:#f3c51a}.seconds{font-size:.34em;vertical-align:top;margin-left:4px}
@@ -11,17 +13,34 @@ main{height:100svh;display:flex;flex-direction:column;align-items:center;padding
 .date{margin-top:10px;font-size:18px;text-shadow:0 2px 8px #000}.spacer{flex:1}
 .panel{width:100%;display:grid;grid-template-columns:repeat(3,1fr);background:#080b0bcc;border:1px solid #ffffff55;border-radius:22px;padding:14px 6px;backdrop-filter:blur(12px)}
 button{color:white;background:transparent;border:0;border-left:1px solid #ffffff55;font:inherit;padding:5px 2px}button:last-child{border:0}
-b{display:block;color:#f3c51a;font-size:22px;margin-bottom:5px}small{font-size:12px}</style></head>
-<body><main><div class="top"><span id="weekday">امروز</span><span>ساعت زنده</span></div>
+b{display:block;color:#f3c51a;font-size:22px;margin-bottom:5px}small{font-size:12px}
+.photo-tools{width:100%;margin-top:12px;background:#080b0bcc;border:1px solid #ffffff44;border-radius:16px;padding:10px;text-align:right}
+.photo-tools h3{font-size:14px;margin:0 0 8px}.add{width:100%;padding:10px;border:1px solid #e8bd20;border-radius:11px;background:#d5a900;color:#111;font-weight:bold}
+.archive{display:flex;gap:8px;overflow-x:auto;padding:10px 1px 2px}.thumb{flex:0 0 64px;height:76px;border:2px solid #ffffff66;border-radius:9px;overflow:hidden;padding:0;background:#222}.thumb.active{border:3px solid #f3c51a}.thumb img{width:100%;height:100%;object-fit:cover}.empty{font-size:11px;color:#ddd;padding:7px 0}
+</style></head><body><div id="photoBg"></div><div id="shade"></div><main>
+<div class="top"><span id="weekday">امروز</span><span>ساعت زنده</span></div>
 <div class="clock"><span id="h">--</span>:<span class="gold" id="m">--</span><span class="seconds" id="s">:--</span></div>
 <div class="day" id="day">روز هفته</div><div class="date" id="date">در حال بارگذاری…</div><div class="spacer"></div>
 <div class="panel"><button id="format"><b>◷</b><small>۱۲ / ۲۴ ساعت</small></button>
-<button id="seconds"><b>●</b><small>ثانیه روشن</small></button><button id="full"><b>⛶</b><small>تمام‌صفحه</small></button></div></main>
-<script>let h24=true,sec=true;const el=id=>document.getElementById(id);
+<button id="seconds"><b>●</b><small>ثانیه روشن</small></button><button id="full"><b>⛶</b><small>تمام‌صفحه</small></button></div>
+<section class="photo-tools"><h3>پس‌زمینه‌های من</h3><button class="add" onclick="pickPhoto()">＋ افزودن عکس از گالری</button><div id="archive" class="archive"></div><div id="empty" class="empty">عکس‌های انتخابی شما اینجا نگهداری می‌شوند.</div></section>
+</main><script>
+let h24=true,sec=true;const el=id=>document.getElementById(id);
 function tick(){let n=new Date(),p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:!h24}).formatToParts(n),g=t=>p.find(x=>x.type===t)?.value||'';
 el('h').textContent=g('hour');el('m').textContent=g('minute');el('s').textContent=sec?':'+g('second'):'';el('s').style.display=sec?'inline':'none';
 let d=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(n);el('day').textContent=d;el('weekday').textContent=d;
 el('date').textContent=new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(n);}
 el('format').onclick=()=>{h24=!h24;tick()};el('seconds').onclick=()=>{sec=!sec;tick()};
 el('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-tick();setInterval(tick,250);</script></body></html>
+function pickPhoto(){if(window.ClockNative)ClockNative.pickImage();}
+function applyNativeBackground(data){if(data)el('photoBg').style.backgroundImage='url("'+data+'")';}
+function renderArchive(){let a=[];try{a=JSON.parse(ClockNative.getArchive()||'[]')}catch(e){}
+let active=ClockNative.getActive()||'',box=el('archive');box.innerHTML='';
+el('empty').style.display=a.length?'none':'block';
+a.slice().reverse().forEach(name=>{let b=document.createElement('button');b.className='thumb'+(name===active?' active':'');
+let im=document.createElement('img');im.alt='پس‌زمینه آرشیوشده';im.src=ClockNative.getImageData(name);b.appendChild(im);
+b.onclick=()=>{applyNativeBackground(im.src);ClockNative.useImage(name);document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));b.classList.add('active')};box.appendChild(b);});}
+function onNativeImageAdded(name,data){applyNativeBackground(data);renderArchive();}
+tick();setInterval(tick,250);
+if(window.ClockNative){let active=ClockNative.getActive();if(active){let d=ClockNative.getImageData(active);if(d)applyNativeBackground(d);}renderArchive();}
+</script></body></html>
