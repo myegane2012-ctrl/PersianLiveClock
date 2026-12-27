@@ -1,9 +1,13 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
- android:layout_width="match_parent" android:layout_height="wrap_content"
- android:orientation="vertical" android:gravity="center" android:padding="16dp"
- android:background="@drawable/widget_panel">
- <TextView android:id="@+id/widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
-  android:text="12:45" android:textColor="#FFFFFF" android:textSize="38sp" android:textStyle="bold"/>
- <TextView android:id="@+id/widget_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
-  android:layout_marginTop="4dp" android:text="امروز" android:textColor="#F3C51A" android:textSize="14sp"/>
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent">
+ <ImageView android:id="@+id/widget_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  android:src="@drawable/widget_background" android:scaleType="centerCrop" />
+ <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:gravity="center" android:padding="16dp"
+  android:background="#99081018">
+  <TextView android:id="@+id/widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+   android:text="12:45" android:textColor="#FFFFFF" android:textSize="38sp" android:textStyle="bold"/>
+  <TextView android:id="@+id/widget_date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+   android:layout_marginTop="4dp" android:text="امروز" android:textColor="#F3C51A" android:textSize="14sp"/>
+ </LinearLayout>
+</FrameLayout>
