@@ -7,3 +7,6 @@
 
 ## Build status
 The GitHub Actions workflow prepares the wallpaper asset and builds the Android debug APK automatically on pushes to the main branch.
+
+
+گردش‌کار اصلی ساخت: `.github/workflows/android-apk.yml`
