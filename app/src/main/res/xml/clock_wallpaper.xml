@@ -1,0 +1,3 @@
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+ android:description="@string/widget_description"
+ android:thumbnail="@drawable/widget_background" />
